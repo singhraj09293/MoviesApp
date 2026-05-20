@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:movies_app/movie_with_me/screen/movies_detail.dart';
 import 'package:movies_app/movie_with_me/screen/movies_home.dart';
 
 void main() {

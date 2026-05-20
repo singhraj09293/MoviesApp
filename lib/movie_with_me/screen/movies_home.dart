@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:movies_app/movie_with_me/provider/movies_provider.dart';
+import 'package:movies_app/movie_with_me/screen/movies_detail.dart';
 
 final queryProvider = StateProvider((ref) => 'avengers');
 
@@ -78,27 +79,42 @@ class _MoviesHomeState extends ConsumerState<MoviesHome> {
                     ),
                     itemCount: value.length,
                     itemBuilder: (context, index) {
-                      return GridTile(
-                        footer: GridTileBar(
-                          backgroundColor: Colors.black54,
-                          title: Text(value[index].title,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 15),),
-                          subtitle: Text('📅 ${value[index].year}',
-                          style: TextStyle(fontSize: 14),),
-                        ),
-                        child: Image.network(
-                          value[index].poster,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(
-                                color: Color(0xFF1F1F1F),
-                                child: Icon(
-                                  Icons.movie,
-                                  color: Colors.grey,
-                                  size: 50,
+                      return GestureDetector(
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  MoviesDetail(imbdId: value[index].imdbID),
+                            ),
+                          );
+                        },
+                        child: GridTile(
+                          footer: GridTileBar(
+                            backgroundColor: Colors.black54,
+                            title: Text(
+                              value[index].title,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 15),
+                            ),
+                            subtitle: Text(
+                              '📅 ${value[index].year}',
+                              style: TextStyle(fontSize: 14),
+                            ),
+                          ),
+                          child: Image.network(
+                            value[index].poster,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  color: Color(0xFF1F1F1F),
+                                  child: Icon(
+                                    Icons.movie,
+                                    color: Colors.grey,
+                                    size: 50,
+                                  ),
                                 ),
-                              ),
+                          ),
                         ),
                       );
                     },
