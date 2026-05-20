@@ -22,7 +22,7 @@ class MoviesDetail extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  height: 350,
+                  height: 320,
                   child: Stack(
                     fit: StackFit.expand,
                     alignment: Alignment.center,
@@ -35,9 +35,8 @@ class MoviesDetail extends ConsumerWidget {
                         height: double.infinity,
                       ),
                       Positioned(
-                        bottom: 10,
+                        bottom: 2,
                         left: 10,
-                       
                         child: Container(
                           padding: EdgeInsets.symmetric(
                             vertical: 8,
@@ -103,6 +102,8 @@ class MoviesDetail extends ConsumerWidget {
                       ),
                       SizedBox(height: 5),
                       Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
                         children: [
                           ...movies.genre
                               .split(', ')
@@ -114,7 +115,7 @@ class MoviesDetail extends ConsumerWidget {
                                     horizontal: 15,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: Colors.grey.shade700,
+                                          color: Color(0xFF1F1F1F),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
                                   child: Text(genre),
@@ -143,7 +144,13 @@ class MoviesDetail extends ConsumerWidget {
                             padding: EdgeInsets.all(8),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
-                              color: Colors.grey.shade700,
+                              color: Color(0xFF1F1F1F),
+                              border: Border(
+                                left: BorderSide(
+                                  color: Color(0xFFF5C518),
+                                  width: 3,
+                                ), // gold accent
+                              ),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,11 +158,14 @@ class MoviesDetail extends ConsumerWidget {
                                 Text(
                                   textAlign: TextAlign.start,
                                   'Director',
-                                  style: TextStyle(color: Colors.grey.shade300),
+                                  style: TextStyle(color: Colors.grey.shade400),
                                 ),
                                 Text(
                                   movies.director,
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                  ),
                                 ),
                               ],
                             ),
@@ -166,7 +176,13 @@ class MoviesDetail extends ConsumerWidget {
                             padding: EdgeInsets.all(8),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
-                              color: Colors.grey.shade700,
+                              color: Color(0xFF1F1F1F),
+                              border: Border(
+                                left: BorderSide(
+                                  color: Color(0xFFF5C518),
+                                  width: 3,
+                                ),
+                              ), // gold ac
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -178,7 +194,10 @@ class MoviesDetail extends ConsumerWidget {
                                 Text(
                                   textAlign: TextAlign.center,
                                   movies.boxOffice,
-                                  style: TextStyle(color: Colors.white,fontSize: 20),
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                  ),
                                 ),
                               ],
                             ),
@@ -190,7 +209,13 @@ class MoviesDetail extends ConsumerWidget {
                         padding: EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          color: Colors.grey.shade700,
+                          color: Color(0xFF1F1F1F),
+                          border: Border(
+                            left: BorderSide(
+                              color: Color(0xFFF5C518),
+                              width: 3,
+                            ), // gold accent
+                          ),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

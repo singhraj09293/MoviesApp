@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:movies_app/movie_with_me/provider/movies_provider.dart';
 import 'package:movies_app/movie_with_me/screen/movies_detail.dart';
+import 'package:shimmer/shimmer.dart';
 
 final queryProvider = StateProvider((ref) => 'avengers');
 
@@ -30,7 +31,28 @@ class _MoviesHomeState extends ConsumerState<MoviesHome> {
     return Scaffold(
       backgroundColor: Color(0xFF121212),
       appBar: AppBar(
-        title: Text('Movies', style: TextStyle(color: Colors.white)),
+        title: RichText(
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: 'Movie',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 22,
+                ),
+              ),
+              TextSpan(
+                text: 'Flex',
+                style: TextStyle(
+                  color: Color(0xFFF5C518),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 22,
+                ),
+              ),
+            ],
+          ),
+        ),
         backgroundColor: Color(0xFF121212),
       ),
       body: Padding(
@@ -44,6 +66,7 @@ class _MoviesHomeState extends ConsumerState<MoviesHome> {
               textAlign: TextAlign.start,
               decoration: InputDecoration(
                 filled: true,
+                prefixIcon: Icon(Icons.search, color: Colors.grey),
                 fillColor: Color(0xFF1F1F1F),
                 border: InputBorder.none,
                 enabledBorder: OutlineInputBorder(
@@ -121,7 +144,24 @@ class _MoviesHomeState extends ConsumerState<MoviesHome> {
                   );
                 },
                 error: (e, st) => Text(e.toString()),
-                loading: () => Center(child: CircularProgressIndicator()),
+                loading: () => GridView.builder(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 8,
+                    mainAxisSpacing: 8,
+                    childAspectRatio: 0.7,
+                  ),
+                  itemBuilder: (_, __) => Shimmer.fromColors(
+                    baseColor: Color(0xFF1F1F1F),
+                    highlightColor: Color(0xFF2C2C2C),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Color(0xFF1F1F1F),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ),
           ],
